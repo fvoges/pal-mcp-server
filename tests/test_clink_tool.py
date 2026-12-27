@@ -60,12 +60,10 @@ def test_registry_lists_roles():
     assert "default" in roles
     assert "default" in registry.list_roles("codex")
     codex_client = registry.get_client("codex")
-    # Verify codex uses --enable web_search_request (not --search which is unsupported by exec)
+    # Codex enables web search by default; the old web_search_request feature flag is deprecated
     assert codex_client.config_args == [
         "--json",
         "--dangerously-bypass-approvals-and-sandbox",
-        "--enable",
-        "web_search_request",
     ]
 
 

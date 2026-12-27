@@ -52,18 +52,23 @@ The curated defaults in `conf/openrouter_models.json` include popular entries su
 
 | Alias | Canonical Model | Highlights |
 |-------|-----------------|------------|
-| `opus`, `claude-opus` | `anthropic/claude-opus-4.1` | Flagship Claude reasoning model with vision |
-| `sonnet`, `sonnet4.5` | `anthropic/claude-sonnet-4.5` | Balanced Claude with high context window |
-| `haiku` | `anthropic/claude-3.5-haiku` | Fast Claude option with vision |
-| `pro`, `gemini` | `google/gemini-2.5-pro` | Frontier Gemini with extended thinking |
-| `flash` | `google/gemini-2.5-flash` | Ultra-fast Gemini with vision |
-| `mistral` | `mistralai/mistral-large-2411` | Frontier Mistral (text only) |
-| `llama3` | `meta-llama/llama-3-70b` | Large open-weight text model |
+| `fable` | `anthropic/claude-fable-5.2` | Anthropic's most capable model |
+| `opus`, `claude-opus` | `anthropic/claude-opus-5.6` | Flagship Opus for coding and agentic work |
+| `sonnet` | `anthropic/claude-sonnet-5.6` | High-volume coding and everyday work |
+| `haiku` | `anthropic/claude-haiku-5.5` | Small, fast, low-cost Claude |
+| `pro`, `gemini` | `google/gemini-4-carbon` | Google's strongest reasoning model |
+| `neon` | `google/gemini-4-neon` | Faster frontier Gemini |
+| `helium` | `google/gemini-helium` | Efficient, high-volume Gemini |
+| `flash` | `google/gemini-3.8-flash` | Low-cost Gemini Flash |
+| `astra`, `gpt6` | `openai/gpt-6.3-astra` | OpenAI flagship |
+| `sol` | `openai/gpt-6.2-sol` | Balances intelligence and cost |
+| `terra` | `openai/gpt-6.1-terra` | Fast, efficient mid-tier |
+| `luna` | `openai/gpt-6-luna` | Lowest-cost OpenAI tier |
+| `mistral` | `mistralai/mistral-large-4-0` | Mistral's largest model |
+| `llama` | `meta-llama/llama-4-maverick` | Open-weight multimodal model |
 | `deepseek-r1` | `deepseek/deepseek-r1-0528` | DeepSeek reasoning model |
-| `perplexity` | `perplexity/llama-3-sonar-large-32k-online` | Search-augmented model |
-| `gpt5.2`, `gpt-5.2`, `5.2` | `openai/gpt-5.2` | Flagship GPT-5.2 with reasoning and vision |
-| `gpt5.1-codex`, `codex-5.1` | `openai/gpt-5.1-codex` | Agentic coding specialization (Responses API) |
-| `codex-mini`, `gpt5.1-codex-mini` | `openai/gpt-5.1-codex-mini` | Cost-efficient Codex variant with streaming |
+| `perplexity` | `perplexity/sonar-pro` | Search-augmented model |
+| `grok` | `x-ai/grok-4.7` | Grok with vision and reasoning |
 
 Consult the JSON file for the full list, aliases, and capability flags. Add new entries as OpenRouter releases additional models.
 
@@ -77,21 +82,22 @@ View the baseline OpenRouter catalogue in [`conf/openrouter_models.json`](conf/o
 
 Native catalogues (`conf/openai_models.json`, `conf/gemini_models.json`, `conf/xai_models.json`, `conf/dial_models.json`) follow the same schema. Updating those files lets you:
 
-- Expose new aliases (e.g., map `enterprise-pro` to `gpt-5.2-pro`)
+- Expose new aliases (e.g., map `enterprise-pro` to `gpt-6.3-astra`)
 - Advertise support for JSON mode or vision if the upstream provider adds it
 - Adjust token limits when providers increase context windows
 
 ### Latest OpenAI releases
 
-OpenAI's November 13, 2025 drop introduced `gpt-5.1-codex` and `gpt-5.1-codex-mini`, while the flagship base model is now `gpt-5.2`. All of these ship in `conf/openai_models.json`:
+These current models ship in `conf/openai_models.json`. All have a 1.05M context, 128K output, image input, and use the Responses API:
 
-| Model | Highlights | Notes |
-|-------|------------|-------|
-| `gpt-5.2` | 400K context, 128K output, multimodal IO, configurable reasoning effort | Streaming enabled; use for balanced agent/coding flows |
-| `gpt-5.1-codex` | Responses-only agentic coding version of GPT-5.1 | Streaming disabled; `use_openai_response_api=true`; `allow_code_generation=true` |
-| `gpt-5.1-codex-mini` | Cost-efficient Codex variant | Streaming enabled, retains 400K context and code-generation flag |
+| Model | Highlights | Default effort |
+|-------|------------|----------------|
+| `gpt-6.3-astra` | Flagship for complex reasoning and coding | medium |
+| `gpt-6.2-sol` | Balances intelligence and cost | medium |
+| `gpt-6.1-terra` | Fast, efficient mid-tier | medium |
+| `gpt-6-luna` | Lowest cost, high volume | low |
 
-These entries include pricing-friendly aliases (`gpt5.2`, `codex-5.1`, `codex-mini`) plus updated capability flags (`supports_extended_thinking`, `allow_code_generation`). Copy the manifest if you operate custom deployment names so downstream providers inherit the same metadata.
+Copy the manifest if you operate custom deployment names so downstream providers inherit the same metadata.
 
 Because providers load the manifests on import, you can tweak capabilities without touching Python. Restart the server after editing the JSON files so changes are picked up.
 
@@ -190,11 +196,11 @@ CUSTOM_MODEL_NAME=your-loaded-model
 **Using model aliases (from the registry files):**
 ```
 # OpenRouter models:
-"Use opus for deep analysis"         # → anthropic/claude-opus-4
-"Use sonnet to review this code"     # → anthropic/claude-sonnet-4
-"Use pro via pal to analyze this"    # → google/gemini-2.5-pro
-"Use gpt4o via pal to analyze this"  # → openai/gpt-4o
-"Use mistral via pal to optimize"    # → mistral/mistral-large
+"Use opus for deep analysis"         # → anthropic/claude-opus-5.6
+"Use sonnet to review this code"     # → anthropic/claude-sonnet-5.6
+"Use pro via pal to analyze this"    # → google/gemini-4-carbon
+"Use sol via pal to analyze this"    # → openai/gpt-6.2-sol
+"Use mistral via pal to optimize"    # → mistralai/mistral-large-4-0
 
 # Local models (with custom URL configured):
 "Use local-llama to analyze this code"     # → llama3.2 (local)
@@ -204,8 +210,8 @@ CUSTOM_MODEL_NAME=your-loaded-model
 **Using full model names:**
 ```
 # OpenRouter models:
-"Use anthropic/claude-opus-4 via pal for deep analysis"
-"Use openai/gpt-4o via pal to debug this"
+"Use anthropic/claude-opus-5.6 via pal for deep analysis"
+"Use openai/gpt-6.2-sol via pal to debug this"
 "Use deepseek/deepseek-coder via pal to generate code"
 
 # Local/custom models:

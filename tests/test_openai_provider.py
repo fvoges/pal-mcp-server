@@ -110,9 +110,9 @@ class TestOpenAIProvider:
         provider = OpenAIModelProvider("test-key")
 
         # Test shorthand resolution
-        assert provider._resolve_model_name("latest") == "gpt-6-astra"
+        assert provider._resolve_model_name("latest") == "gpt-6.3-astra"
         assert provider._resolve_model_name("mini") == "gpt-5.4-mini"
-        assert provider._resolve_model_name("nano") == "gpt-5.4-nano"
+        assert provider._resolve_model_name("nano") == "gpt-6-luna"
         assert provider._resolve_model_name("o3mini") == "o3-mini"
         assert provider._resolve_model_name("o4mini") == "o4-mini"
         assert provider._resolve_model_name("o4mini") == "o4-mini"
@@ -136,7 +136,7 @@ class TestOpenAIProvider:
         assert provider._resolve_model_name("gpt-5.5") == "gpt-5.5"
         assert provider._resolve_model_name("gpt-5.4") == "gpt-5.4"
         assert provider._resolve_model_name("gpt-5.4-mini") == "gpt-5.4-mini"
-        assert provider._resolve_model_name("gpt-5.4-nano") == "gpt-5.4-nano"
+        assert provider._resolve_model_name("gpt-6-luna") == "gpt-6-luna"
         assert provider._resolve_model_name("gpt-5.2") == "gpt-5.2"
         assert provider._resolve_model_name("gpt-5.1-codex") == "gpt-5.1-codex"
         assert provider._resolve_model_name("gpt-5.1-codex-mini") == "gpt-5.1-codex-mini"

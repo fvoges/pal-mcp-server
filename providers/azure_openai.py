@@ -116,6 +116,8 @@ class AzureOpenAIProvider(OpenAICompatibleProvider):
                         provider=ProviderType.AZURE,
                         friendly_name=friendly,
                         aliases=list(template.aliases),
+                        # Azure retires deployments on its own schedule, independent of OpenAI
+                        retired_replacement=None,
                     )
                 else:
                     deployment_name = spec.get("deployment", "")

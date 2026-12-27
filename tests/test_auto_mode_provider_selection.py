@@ -59,9 +59,9 @@ class TestAutoModeProviderSelection:
             balanced = ModelProviderRegistry.get_preferred_fallback_model(ToolModelCategory.BALANCED)
 
             # Should select appropriate Gemini models
-            assert extended_reasoning == "gemini-3.1-pro-preview"
+            assert extended_reasoning == "gemini-4-carbon"
             assert fast_response == "gemini-3.8-flash"
-            assert balanced == "gemini-3.8-flash"
+            assert balanced == "gemini-helium"
 
         finally:
             # Restore original environment
@@ -97,9 +97,9 @@ class TestAutoModeProviderSelection:
             fast_response = ModelProviderRegistry.get_preferred_fallback_model(ToolModelCategory.FAST_RESPONSE)
             balanced = ModelProviderRegistry.get_preferred_fallback_model(ToolModelCategory.BALANCED)
 
-            assert extended_reasoning == "gpt-6-astra"
-            assert fast_response == "gpt-5.6-luna"
-            assert balanced == "gpt-6-astra"
+            assert extended_reasoning == "gpt-6.3-astra"
+            assert fast_response == "gpt-6-luna"
+            assert balanced == "gpt-6.2-sol"
 
         finally:
             # Restore original environment
@@ -137,7 +137,7 @@ class TestAutoModeProviderSelection:
             )
             fast_response = ModelProviderRegistry.get_preferred_fallback_model(ToolModelCategory.FAST_RESPONSE)
 
-            assert extended_reasoning == "gemini-3.1-pro-preview"
+            assert extended_reasoning == "gemini-4-carbon"
 
             # Should prefer Gemini for fast response
             assert fast_response == "gemini-3.8-flash"
@@ -201,7 +201,7 @@ class TestAutoModeProviderSelection:
             # Set up environment with restrictions
             os.environ["GEMINI_API_KEY"] = "test-key"
             os.environ["OPENAI_API_KEY"] = "test-key"
-            os.environ["OPENAI_ALLOWED_MODELS"] = "o4-mini"  # Only allow o4-mini
+            os.environ["OPENAI_ALLOWED_MODELS"] = "gpt-5.4-mini"  # Only allow gpt-5.4-mini
 
             # Clear restriction service to pick up new restrictions
             import utils.model_restrictions
@@ -219,16 +219,16 @@ class TestAutoModeProviderSelection:
             available_models = ModelProviderRegistry.get_available_models(respect_restrictions=True)
 
             # Should include allowed OpenAI model
-            assert "o4-mini" in available_models
-            assert available_models["o4-mini"] == ProviderType.OPENAI
+            assert "gpt-5.4-mini" in available_models
+            assert available_models["gpt-5.4-mini"] == ProviderType.OPENAI
 
             # Should NOT include restricted OpenAI models
-            assert "o3" not in available_models
-            assert "o3-mini" not in available_models
+            assert "gpt-5.5" not in available_models
+            assert "gpt-6-luna" not in available_models
 
             # Should include all Gemini models (no restrictions)
-            assert "gemini-2.5-flash" in available_models
-            assert available_models["gemini-2.5-flash"] == ProviderType.GOOGLE
+            assert "gemini-3.8-flash" in available_models
+            assert available_models["gemini-3.8-flash"] == ProviderType.GOOGLE
 
         finally:
             # Restore original environment
@@ -315,9 +315,9 @@ class TestAutoModeProviderSelection:
             # Test that providers resolve aliases correctly
             test_cases = [
                 ("flash", ProviderType.GOOGLE, "gemini-3.8-flash"),
-                ("pro", ProviderType.GOOGLE, "gemini-3.1-pro-preview"),
+                ("pro", ProviderType.GOOGLE, "gemini-4-carbon"),
                 ("mini", ProviderType.OPENAI, "gpt-5.4-mini"),
-                ("o3mini", ProviderType.OPENAI, "o3-mini"),
+                ("gpt6-luna", ProviderType.OPENAI, "gpt-6-luna"),
                 ("grok", ProviderType.XAI, "grok-4"),
                 ("grok-4.1-fast-reasoning", ProviderType.XAI, "grok-4-1-fast-reasoning"),
             ]

@@ -21,23 +21,125 @@
       "default_reasoning_effort": "Default reasoning effort level for models that support it (e.g., 'low', 'medium', 'high'). Omit if not applicable.",
       "description": "Human-readable description of the model",
       "intelligence_score": "1-20 human rating used as the primary signal for auto-mode model ordering",
-      "allow_code_generation": "Whether this model can generate and suggest fully working code - complete with functions, files, and detailed implementation instructions - for your AI tool to use right away. Only set this to 'true' for a model more capable than the AI model / CLI you're currently using."
+      "allow_code_generation": "Whether this model can generate and suggest fully working code - complete with functions, files, and detailed implementation instructions - for your AI tool to use right away. Only set this to 'true' for a model more capable than the AI model / CLI you're currently using.",
+      "retired_replacement": "Model ID to use instead once the vendor has shut this model down. Retired models keep their metadata but are never listed or auto-selected"
     }
   },
   "models": [
     {
-      "model_name": "gpt-6-astra",
-      "friendly_name": "OpenAI (GPT-6 Astra)",
+      "model_name": "gpt-6.3-astra",
+      "friendly_name": "OpenAI (GPT-6.3 Astra)",
       "aliases": [
         "astra",
-        "gpt6-astra",
+        "gpt6.3-astra",
+        "gpt-6.3",
+        "gpt6.3",
         "gpt-6",
         "gpt6",
         "gpt-latest",
         "latest"
       ],
       "intelligence_score": 20,
-      "description": "GPT-6 Astra (1.05M context, 128K output) - Current flagship for computer use, browsing, software engineering, science, and professional work.",
+      "description": "GPT-6.3 Astra (1.05M context, 128K output) - Current flagship for complex reasoning, agentic coding, and professional work.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6.2-sol",
+      "friendly_name": "OpenAI (GPT-6.2 Sol)",
+      "aliases": [
+        "sol",
+        "gpt6.2-sol",
+        "gpt-6.2",
+        "gpt6.2",
+        "6.2"
+      ],
+      "intelligence_score": 18,
+      "description": "GPT-6.2 Sol (1.05M context, 128K output) - Balances intelligence and cost for everyday coding and agentic work.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6.1-terra",
+      "friendly_name": "OpenAI (GPT-6.1 Terra)",
+      "aliases": [
+        "terra",
+        "gpt6.1-terra"
+      ],
+      "intelligence_score": 16,
+      "description": "GPT-6.1 Terra (1.05M context, 128K output) - Fast, efficient mid-tier for agentic, coding, and writing work.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "medium",
+      "allow_code_generation": true,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6-luna",
+      "friendly_name": "OpenAI (GPT-6 Luna)",
+      "aliases": [
+        "luna",
+        "gpt6-luna",
+        "nano"
+      ],
+      "intelligence_score": 14,
+      "description": "GPT-6 Luna (1.05M context, 128K output) - Lowest-cost tier for high-volume, latency-sensitive work.",
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 20.0,
+      "use_openai_response_api": true,
+      "default_reasoning_effort": "low",
+      "allow_code_generation": false,
+      "temperature_constraint": "fixed"
+    },
+    {
+      "model_name": "gpt-6-astra",
+      "friendly_name": "OpenAI (GPT-6 Astra)",
+      "aliases": [
+        "gpt6-astra"
+      ],
+      "intelligence_score": 19,
+      "description": "GPT-6 Astra (1.05M context, 128K output) - Prior flagship; superseded by gpt-6.3-astra.",
       "context_window": 1050000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
@@ -57,13 +159,12 @@
       "model_name": "gpt-5.6-sol",
       "friendly_name": "OpenAI (GPT-5.6 Sol)",
       "aliases": [
-        "sol",
         "gpt5.6-sol",
         "gpt-5.6",
         "5.6"
       ],
-      "intelligence_score": 19,
-      "description": "GPT-5.6 Sol (1.05M context, 128K output) - Flagship reasoning tier for the hardest problems; highest cost in the 5.6 family.",
+      "intelligence_score": 17,
+      "description": "GPT-5.6 Sol (1.05M context, 128K output) - Prior-generation reasoning tier; superseded by gpt-6.2-sol.",
       "context_window": 1050000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
@@ -83,11 +184,10 @@
       "model_name": "gpt-5.6-terra",
       "friendly_name": "OpenAI (GPT-5.6 Terra)",
       "aliases": [
-        "terra",
         "gpt5.6-terra"
       ],
-      "intelligence_score": 17,
-      "description": "GPT-5.6 Terra (1.05M context, 128K output) - Balanced mid-tier of the 5.6 family, roughly GPT-5.5-class quality at lower cost.",
+      "intelligence_score": 15,
+      "description": "GPT-5.6 Terra (1.05M context, 128K output) - Prior-generation mid-tier; superseded by gpt-6.1-terra.",
       "context_window": 1050000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
@@ -107,11 +207,10 @@
       "model_name": "gpt-5.6-luna",
       "friendly_name": "OpenAI (GPT-5.6 Luna)",
       "aliases": [
-        "luna",
         "gpt5.6-luna"
       ],
-      "intelligence_score": 14,
-      "description": "GPT-5.6 Luna (1.05M context, 128K output) - High-volume, latency-sensitive tier of the 5.6 family for classification, extraction, and routing.",
+      "intelligence_score": 12,
+      "description": "GPT-5.6 Luna (1.05M context, 128K output) - Prior-generation high-volume tier; superseded by gpt-6-luna.",
       "context_window": 1050000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
@@ -134,7 +233,7 @@
         "gpt5.5-pro",
         "gpt5.5pro"
       ],
-      "intelligence_score": 19,
+      "intelligence_score": 17,
       "description": "GPT-5.5 Pro (1.05M context, 128K output) - Highest-effort GPT-5.5 variant, Responses API only.",
       "context_window": 1050000,
       "max_output_tokens": 128000,
@@ -158,7 +257,7 @@
         "gpt5.4-pro",
         "gpt5.4pro"
       ],
-      "intelligence_score": 18,
+      "intelligence_score": 16,
       "description": "GPT-5.4 Pro (1M context, 128K output) - Highest-effort GPT-5.4 variant, Responses API only.",
       "context_window": 1000000,
       "max_output_tokens": 128000,
@@ -180,10 +279,11 @@
       "friendly_name": "OpenAI (GPT-5.3 Codex)",
       "aliases": [
         "gpt5.3-codex",
-        "codex-5.3"
+        "codex-5.3",
+        "codex"
       ],
-      "intelligence_score": 19,
-      "description": "GPT-5.3 Codex (400K context, 128K output) - Most advanced agentic coding model, combining GPT-5.2-Codex engineering performance with GPT-5.2 reasoning.",
+      "intelligence_score": 15,
+      "description": "GPT-5.3 Codex (400K context, 128K output) - Most advanced agentic coding model, combining GPT-5.2-Codex engineering performance with GPT-5.2 reasoning. Shuts down 2027-04-01; use gpt-6.2-sol.",
       "context_window": 400000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
@@ -221,7 +321,8 @@
       "use_openai_response_api": true,
       "default_reasoning_effort": "high",
       "allow_code_generation": true,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "gpt-5.1-codex-max",
@@ -245,7 +346,8 @@
       "use_openai_response_api": true,
       "default_reasoning_effort": "high",
       "allow_code_generation": true,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "gpt-5.5",
@@ -255,7 +357,7 @@
         "gpt-5.5",
         "5.5"
       ],
-      "intelligence_score": 18,
+      "intelligence_score": 16,
       "description": "GPT-5.5 (1M context, 128K output) - Prior-generation flagship for complex reasoning, coding, and professional work; superseded by gpt-6-astra and the gpt-5.6 family.",
       "context_window": 1000000,
       "max_output_tokens": 128000,
@@ -280,7 +382,7 @@
         "gpt-5.4",
         "5.4"
       ],
-      "intelligence_score": 19,
+      "intelligence_score": 15,
       "description": "GPT-5.4 (1M context, 128K output) - More affordable frontier model for coding and professional work.",
       "context_window": 1000000,
       "max_output_tokens": 128000,
@@ -305,7 +407,7 @@
         "gpt5.4mini",
         "mini"
       ],
-      "intelligence_score": 17,
+      "intelligence_score": 13,
       "description": "GPT-5.4 mini (400K context, 128K output) - Lower-latency, lower-cost model for coding, computer use, and subagents.",
       "context_window": 400000,
       "max_output_tokens": 128000,
@@ -327,11 +429,10 @@
       "friendly_name": "OpenAI (GPT-5.4 nano)",
       "aliases": [
         "gpt5.4-nano",
-        "gpt5.4nano",
-        "nano"
+        "gpt5.4nano"
       ],
-      "intelligence_score": 15,
-      "description": "GPT-5.4 nano (400K context, 128K output) - Lowest-cost GPT-5.4 variant for high-volume workloads.",
+      "intelligence_score": 10,
+      "description": "GPT-5.4 nano (400K context, 128K output) - Lowest-cost GPT-5.4 variant for high-volume workloads. Shuts down 2027-04-01; use gpt-6-luna.",
       "context_window": 400000,
       "max_output_tokens": 128000,
       "supports_extended_thinking": true,
@@ -366,7 +467,8 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 20.0,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "gpt-5.2-pro",
@@ -377,7 +479,7 @@
         "gpt5pro",
         "gpt5-pro"
       ],
-      "intelligence_score": 18,
+      "intelligence_score": 15,
       "description": "GPT-5.2 Pro (400K context, 272K output) - Very advanced, reasoning model",
       "context_window": 400000,
       "max_output_tokens": 272000,
@@ -413,7 +515,8 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 20.0,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.1-terra"
     },
     {
       "model_name": "gpt-5-nano",
@@ -434,7 +537,8 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 20.0,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6-luna"
     },
     {
       "model_name": "o3",
@@ -452,7 +556,8 @@
       "supports_temperature": false,
       "max_image_size_mb": 20.0,
       "temperature_constraint": "fixed",
-      "aliases": []
+      "aliases": [],
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "o3-mini",
@@ -472,7 +577,8 @@
       "supports_images": true,
       "supports_temperature": false,
       "max_image_size_mb": 20.0,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "o3-pro",
@@ -493,7 +599,8 @@
       "supports_temperature": false,
       "max_image_size_mb": 20.0,
       "use_openai_response_api": true,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "o4-mini",
@@ -512,7 +619,8 @@
       "supports_images": true,
       "supports_temperature": false,
       "max_image_size_mb": 20.0,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.1-terra"
     },
     {
       "model_name": "gpt-4.1",
@@ -520,8 +628,8 @@
       "aliases": [
         "gpt4.1"
       ],
-      "intelligence_score": 13,
-      "description": "GPT-4.1 (1M context) - Advanced reasoning model with large context window",
+      "intelligence_score": 9,
+      "description": "GPT-4.1 (1M context) - Advanced reasoning model with large context window. Shuts down 2027-01-14; use gpt-6-luna.",
       "context_window": 1000000,
       "max_output_tokens": 32768,
       "supports_extended_thinking": false,
@@ -538,7 +646,6 @@
       "friendly_name": "OpenAI (GPT-5 Codex)",
       "aliases": [
         "gpt5-codex",
-        "codex",
         "gpt-5-code",
         "gpt5-code"
       ],
@@ -554,7 +661,8 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 20.0,
-      "use_openai_response_api": true
+      "use_openai_response_api": true,
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "gpt-5.2",
@@ -564,7 +672,7 @@
         "gpt-5.2",
         "5.2"
       ],
-      "intelligence_score": 18,
+      "intelligence_score": 14,
       "description": "GPT-5.2 (400K context, 128K output) - Flagship reasoning model with configurable thinking effort and vision support.",
       "context_window": 400000,
       "max_output_tokens": 128000,
@@ -605,7 +713,8 @@
       "use_openai_response_api": true,
       "default_reasoning_effort": "high",
       "allow_code_generation": true,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.2-sol"
     },
     {
       "model_name": "gpt-5.1-codex-mini",
@@ -629,7 +738,8 @@
       "supports_temperature": true,
       "max_image_size_mb": 20.0,
       "allow_code_generation": true,
-      "temperature_constraint": "fixed"
+      "temperature_constraint": "fixed",
+      "retired_replacement": "gpt-6.1-terra"
     }
   ]
 }

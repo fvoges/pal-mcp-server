@@ -388,7 +388,7 @@ class BaseTool(ABC):
             rank = capabilities.get_effective_capability_rank()
             ranked.append((rank, model_name, capabilities))
 
-        ranked.sort(key=lambda item: (-item[0], item[1]))
+        ranked.sort(key=lambda item: item[2].get_sort_key(item[1]))
         return ranked
 
     @staticmethod
@@ -1507,8 +1507,8 @@ When recommending searches, be specific about what information you need and why 
                 "status": "error",
                 "content": (
                     f"Image support not available: Model '{model_name}' does not support image processing. "
-                    f"Please use a vision-capable model such as 'gemini-2.5-flash', 'o3', "
-                    f"or 'claude-opus-4.1' for image analysis tasks."
+                    f"Please use a vision-capable model such as 'gemini-3.8-flash', 'gpt-6.2-sol', "
+                    f"or 'claude-opus-5.6' for image analysis tasks."
                 ),
                 "content_type": "text",
                 "metadata": {

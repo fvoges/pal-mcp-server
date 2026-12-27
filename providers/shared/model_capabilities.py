@@ -58,6 +58,10 @@ class ModelCapabilities:
         False  # Enables structured code generation in chat tool for substantial implementations
     )
 
+    # Set when the vendor has shut the model down. Metadata stays available (Azure deployments
+    # reuse it and explicit requests still resolve), but the model is never listed or auto-selected.
+    retired_replacement: Optional[str] = None
+
     # Additional attributes
     max_image_size_mb: float = 0.0
     temperature_constraint: TemperatureConstraint = field(
@@ -76,6 +80,15 @@ class ModelCapabilities:
             return None
 
         return self.temperature_constraint.get_corrected_value(requested_temperature)
+
+    def get_sort_key(self, name: str) -> tuple[int, int, str]:
+        """Return an ascending sort key placing the most capable models first.
+
+        The rank saturates at 100, so the raw intelligence score separates top models
+        before falling back to the name.
+        """
+
+        return (-self.get_effective_capability_rank(), -self.intelligence_score, name)
 
     def get_effective_capability_rank(self) -> int:
         """Calculate the runtime capability rank from intelligence + capabilities."""
@@ -153,10 +166,10 @@ class ModelCapabilities:
 
             formatted_names.append(formatted)
 
-        # Sort models by capability rank (descending) then by name for deterministic ordering
+        # Sort by capability for deterministic ordering, leaving out models the vendor has shut down
         sorted_items = sorted(
-            model_configs.items(),
-            key=lambda item: (-item[1].get_effective_capability_rank(), item[0]),
+            (item for item in model_configs.items() if not item[1].retired_replacement),
+            key=lambda item: item[1].get_sort_key(item[0]),
         )
 
         for base_model, capabilities in sorted_items:

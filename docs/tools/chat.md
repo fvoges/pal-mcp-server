@@ -39,7 +39,7 @@ word verdict in the end.
 - **Collaborative thinking partner** for your analysis and planning
 - **Get second opinions** on your designs and approaches
 - **Brainstorm solutions** and explore alternatives together
-- **Structured code generation**: When using GPT-5.2 or Gemini 3.0 / 2.5 Pro, get complete, production-ready implementations saved to `pal_generated.code` for your CLI to review and apply
+- **Structured code generation**: When using GPT-6.3 Astra or Gemini 4 Carbon, get complete, production-ready implementations saved to `pal_generated.code` for your CLI to review and apply
 - **Validate your checklists** and implementation plans
 - **General development questions** and explanations
 - **Technology comparisons** and best practices
@@ -85,7 +85,7 @@ For minor changes (small tweaks, bug fixes, algorithm improvements), the model r
 ### Example Usage
 
 ```
-chat with gpt-5.2-pro and ask it to make me a standalone, classic version of the
+chat with gpt-6.3-astra and ask it to make me a standalone, classic version of the
 Pacman game using pygame that I can run from the commandline. Give me a single
 script to execute in the end with any / all dependencies setup for me. 
 Do everything using pygame, we have no external resources / images / audio at
