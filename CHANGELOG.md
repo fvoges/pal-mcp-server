@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v9.10.0 (2026-12-27)
+
+### Chores
+
+- Sync version to config.py [skip ci]
+  ([`3e3801f`](https://github.com/fvoges/pal-mcp-server/commit/3e3801f07784af81186090351a387956fd0f9083))
+
+### Features
+
+- Refresh model catalogues for current OpenAI, Gemini and Claude models
+  ([`95ddecb`](https://github.com/fvoges/pal-mcp-server/commit/95ddecbe2922aefa865b1c3a920d6005067ee9e8))
+
+
 ## v9.9.1 (2026-09-26)
 
 ### Bug Fixes
