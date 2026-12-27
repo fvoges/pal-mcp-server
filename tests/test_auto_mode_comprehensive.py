@@ -80,9 +80,9 @@ class TestAutoModeComprehensive:
                     "OPENROUTER_API_KEY": None,
                 },
                 {
-                    "EXTENDED_REASONING": "gemini-3.1-pro-preview",
+                    "EXTENDED_REASONING": "gemini-4-carbon",
                     "FAST_RESPONSE": "gemini-3.8-flash",
-                    "BALANCED": "gemini-3.8-flash",
+                    "BALANCED": "gemini-helium",
                 },
             ),
             # Only OpenAI API available
@@ -94,9 +94,9 @@ class TestAutoModeComprehensive:
                     "OPENROUTER_API_KEY": None,
                 },
                 {
-                    "EXTENDED_REASONING": "gpt-6-astra",
-                    "FAST_RESPONSE": "gpt-5.6-luna",
-                    "BALANCED": "gpt-6-astra",
+                    "EXTENDED_REASONING": "gpt-6.3-astra",
+                    "FAST_RESPONSE": "gpt-6-luna",
+                    "BALANCED": "gpt-6.2-sol",
                 },
             ),
             # Only X.AI API available
@@ -122,9 +122,9 @@ class TestAutoModeComprehensive:
                     "OPENROUTER_API_KEY": None,
                 },
                 {
-                    "EXTENDED_REASONING": "gemini-3.1-pro-preview",
+                    "EXTENDED_REASONING": "gemini-4-carbon",
                     "FAST_RESPONSE": "gemini-3.8-flash",
-                    "BALANCED": "gemini-3.8-flash",
+                    "BALANCED": "gemini-helium",
                 },
             ),
             # All native APIs available - Google still comes first
@@ -136,9 +136,9 @@ class TestAutoModeComprehensive:
                     "OPENROUTER_API_KEY": None,
                 },
                 {
-                    "EXTENDED_REASONING": "gemini-3.1-pro-preview",
+                    "EXTENDED_REASONING": "gemini-4-carbon",
                     "FAST_RESPONSE": "gemini-3.8-flash",
-                    "BALANCED": "gemini-3.8-flash",
+                    "BALANCED": "gemini-helium",
                 },
             ),
         ],
@@ -405,7 +405,7 @@ class TestAutoModeComprehensive:
             "XAI_API_KEY": None,
             "OPENROUTER_API_KEY": None,
             "DEFAULT_MODEL": "auto",
-            "OPENAI_ALLOWED_MODELS": "o4-mini",  # Restrict OpenAI to only o4-mini
+            "OPENAI_ALLOWED_MODELS": "gpt-5.4-mini",  # Restrict OpenAI to only gpt-5.4-mini
         }
 
         # Filter out None values to avoid patch.dict errors
@@ -434,15 +434,15 @@ class TestAutoModeComprehensive:
             available_models = ModelProviderRegistry.get_available_models(respect_restrictions=True)
 
             # Should include restricted OpenAI model
-            assert "o4-mini" in available_models
+            assert "gpt-5.4-mini" in available_models
 
             # Should NOT include non-restricted OpenAI models
-            assert "o3" not in available_models
-            assert "o3-mini" not in available_models
+            assert "gpt-5.5" not in available_models
+            assert "gpt-6-luna" not in available_models
 
             # Should still include all Gemini models (no restrictions)
-            assert "gemini-2.5-flash" in available_models
-            assert "gemini-2.5-pro" in available_models
+            assert "gemini-3.8-flash" in available_models
+            assert "gemini-4-carbon" in available_models
 
     def test_openrouter_fallback_when_no_native_apis(self):
         """Test that OpenRouter provides fallback models when no native APIs are available."""

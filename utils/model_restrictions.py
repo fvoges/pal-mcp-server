@@ -119,11 +119,30 @@ class ModelRestrictionService:
             # Check each allowed model
             for allowed_model in allowed_models:
                 if allowed_model not in supported_models:
+                    replacement = self._get_retired_replacement(provider, allowed_model)
+                    if replacement:
+                        logger.warning(
+                            f"Model '{allowed_model}' in {self.ENV_VARS[provider_type]} has been retired by its "
+                            f"vendor and is no longer offered. Use '{replacement}' instead."
+                        )
+                        continue
+
                     logger.warning(
                         f"Model '{allowed_model}' in {self.ENV_VARS[provider_type]} "
                         f"is not a recognized {provider_type.value} model. "
                         f"Please check for typos. Known models: {sorted(supported_models)}"
                     )
+
+    @staticmethod
+    def _get_retired_replacement(provider, name: str) -> Optional[str]:
+        """Return the suggested replacement when a name or alias refers to a retired model."""
+        capability_map = provider.get_all_model_capabilities()
+        if not isinstance(capability_map, dict):
+            return None
+        for model_name, capabilities in capability_map.items():
+            if name in {model_name.lower(), *(alias.lower() for alias in capabilities.aliases)}:
+                return capabilities.retired_replacement
+        return None
 
     def is_allowed(self, provider_type: ProviderType, model_name: str, original_name: Optional[str] = None) -> bool:
         """

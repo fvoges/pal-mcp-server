@@ -25,52 +25,39 @@ This section focuses on **advanced model usage patterns** for power users:
 Regardless of your default configuration, you can specify models per request:
 - "Use **pro** for deep security analysis of auth.py"
 - "Use **flash** to quickly format this code"
-- "Use **o3** to debug this logic error"
-- "Review with **o4-mini** for balanced analysis"
-- "Use **gpt4.1** for comprehensive codebase analysis"
+- "Use **sol** to debug this logic error"
+- "Review with **terra** for balanced analysis"
+- "Use **astra** for comprehensive codebase analysis"
 
 **Claude's Auto Mode Decision Matrix:**
 
 | Model | Provider | Context | Strengths | Auto Mode Usage |
 |-------|----------|---------|-----------|------------------|
-| **`pro`** (Gemini 3.0 Pro) | Google | 1M tokens | Extended thinking (up to 32K tokens), deep analysis | Complex architecture, security reviews, deep debugging |
-| **`flash`** (Gemini 2.5 Flash) | Google | 1M tokens | Ultra-fast responses with thinking | Quick checks, formatting, simple analysis |
-| **`flash-2.0`** (Gemini 2.0 Flash) | Google | 1M tokens | Latest fast model with audio/video support | Quick analysis with multimodal input |
-| **`flashlite`** (Gemini 2.0 Flash Lite) | Google | 1M tokens | Lightweight text-only model | Fast text processing without vision |
-| **`o3`** | OpenAI | 200K tokens | Strong logical reasoning | Debugging logic errors, systematic analysis |
-| **`o3-mini`** | OpenAI | 200K tokens | Balanced speed/quality | Moderate complexity tasks |
-| **`o4-mini`** | OpenAI | 200K tokens | Latest reasoning model | Optimized for shorter contexts |
-| **`gpt4.1`** | OpenAI | 1M tokens | Latest GPT-4 with extended context | Large codebase analysis, comprehensive reviews |
-| **`gpt5.2`** (GPT-5.2) | OpenAI | 400K tokens | Flagship reasoning model with configurable thinking effort | Complex problems, balanced agent/coding flows |
-| **`gpt5.1-codex`** (GPT-5.1 Codex) | OpenAI | 400K tokens | Agentic coding specialization (Responses API) | Advanced coding tasks, structured code generation |
-| **`gpt5.1-codex-mini`** (GPT-5.1 Codex mini) | OpenAI | 400K tokens | Cost-efficient Codex variant with streaming | Balanced coding tasks, cost-conscious development |
-| **`gpt5`** (GPT-5) | OpenAI | 400K tokens | Advanced model with reasoning support | Complex problems requiring advanced reasoning |
-| **`gpt5-mini`** (GPT-5 Mini) | OpenAI | 400K tokens | Efficient variant with reasoning | Balanced performance and capability |
-| **`gpt5-nano`** (GPT-5 Nano) | OpenAI | 400K tokens | Fastest, cheapest GPT-5 variant | Summarization and classification tasks |
+| **`pro`** (Gemini 4 Carbon) | Google | 1M tokens | Google's strongest reasoning model | Complex architecture, security reviews, deep debugging |
+| **`neon`** (Gemini 4 Neon) | Google | 1M tokens | Frontier-level, faster than Carbon | Complex software engineering |
+| **`helium`** (Gemini Helium) | Google | 1M tokens | Fast and efficient | General work, high-volume workloads |
+| **`flash`** (Gemini 3.8 Flash) | Google | 1M tokens | Low cost with thinking | Quick checks, formatting, simple analysis |
+| **`flashlite`** (Gemini 3.5 Flash-Lite) | Google | 1M tokens | Lowest-cost Gemini | High-volume multimodal processing |
+| **`astra`** (GPT-6.3 Astra) | OpenAI | 1.05M tokens | Flagship reasoning and coding | Hardest problems |
+| **`sol`** (GPT-6.2 Sol) | OpenAI | 1.05M tokens | Balances intelligence and cost | Everyday coding and agentic work |
+| **`terra`** (GPT-6.1 Terra) | OpenAI | 1.05M tokens | Fast, efficient mid-tier | Moderate complexity tasks |
+| **`luna`** (GPT-6 Luna) | OpenAI | 1.05M tokens | Lowest-cost OpenAI tier | Summarization and classification |
 | **`grok-4`** | X.AI | 256K tokens | Latest flagship Grok model with reasoning, vision | Complex analysis, reasoning tasks |
 | **`grok-4.1-fast-reasoning`** | X.AI | 2M tokens | High-performance Grok 4.1 Fast Reasoning with vision | Fast responses and light reasoning |
 | **`llama`** (Llama 3.2) | Custom/Local | 128K tokens | Local inference, privacy | On-device analysis, cost-free processing |
-| **Any model** | OpenRouter | Varies | Access to GPT-4, Claude, Llama, etc. | User-specified or based on task requirements |
+| **Any model** | OpenRouter | Varies | Access to Claude, GPT, Llama, etc. | User-specified or based on task requirements |
 
 **Mix & Match Providers:** Use multiple providers simultaneously! Set both `OPENROUTER_API_KEY` and `CUSTOM_API_URL` to access 
 cloud models (expensive/powerful) AND local models (free/private) in the same conversation.
 
 **Model Capabilities:**
 - **Gemini Models**: Support thinking modes (minimal to max), web search, 1M context
-  - **Pro 3.0**: Deep analysis with max 32K thinking tokens
-  - **Flash 2.5**: Ultra-fast with thinking support (24K thinking tokens)
-  - **Flash 2.0**: Latest fast model with audio/video input (24K thinking tokens)
-  - **Flash Lite 2.0**: Text-only lightweight model (no thinking support)
-- **O3/O4 Models**: Excellent reasoning, systematic analysis, 200K context
-- **GPT-4.1**: Extended context window (1M tokens), general capabilities
-- **GPT-5.2 Series**: Latest flagship reasoning models, 400K context
-  - **GPT-5.2**: Flagship model with configurable thinking effort and vision
-  - **GPT-5.1 Codex**: Agentic coding specialization (Responses API, non-streaming)
-  - **GPT-5.1 Codex mini**: Cost-efficient Codex variant with streaming support
-- **GPT-5 Series**: Advanced reasoning models, 400K context
-  - **GPT-5**: Full-featured with reasoning support and vision
-  - **GPT-5 Mini**: Balanced efficiency and capability
-  - **GPT-5 Nano**: Optimized for fast, low-cost tasks
+  - **Gemini 4 Carbon**: Strongest reasoning
+  - **Gemini 4 Neon**: Frontier-level with faster task completion
+  - **Gemini Helium**: Efficient general-purpose model
+  - **Gemini 3.8 Flash**: Low-cost option
+- **GPT-6 Series**: 1.05M context, 128K output, vision, Responses API
+- **Claude (via OpenRouter)**: Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5, 1M context, 128K output, vision
 - **Grok-4 / Grok-4.1-fast-reasoning**: Extended thinking support, vision capabilities (256K / 2M context)
 
 ## Model Usage Restrictions
@@ -344,8 +331,8 @@ To help choose the right tool for your needs:
 The PAL MCP server supports vision-capable models for analyzing images, diagrams, screenshots, and visual content. Vision support works seamlessly with all tools and conversation threading.
 
 **Supported Models:**
-- **Gemini 3.0 Pro & Flash**: Excellent for diagrams, architecture analysis, UI mockups (up to 20MB total)
-- **OpenAI O3/O4 series**: Strong for visual debugging, error screenshots (up to 20MB total)
+- **Gemini 4 and Flash models**: Excellent for diagrams, architecture analysis, UI mockups (up to 20MB total)
+- **OpenAI GPT-6 series**: Strong for visual debugging, error screenshots (up to 20MB total)
 - **Claude models via OpenRouter**: Good for code screenshots, visual analysis (up to 5MB total)
 - **Custom models**: Support varies by model, with 40MB maximum enforced for abuse prevention
 

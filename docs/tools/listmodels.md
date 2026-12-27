@@ -46,13 +46,13 @@ The tool displays:
 📋 Available Models by Provider
 
 🔹 Google (Gemini) - ✅ Configured
-  • pro (gemini-2.5-pro) - 1M context, thinking modes
-  • flash (gemini-2.0-flash-experimental) - 1M context, ultra-fast
+  • pro (gemini-4-carbon) - 1M context, thinking modes
+  • flash (gemini-3.8-flash) - 1M context, low cost
 
 🔹 OpenAI - ✅ Configured  
-  • o3 (o3) - 200K context, strong reasoning
-  • o3-mini (o3-mini) - 200K context, balanced
-  • o4-mini (o4-mini) - 200K context, latest reasoning
+  • astra (gpt-6.3-astra) - 1M context, flagship reasoning
+  • sol (gpt-6.2-sol) - 1M context, balanced
+  • luna (gpt-6-luna) - 1M context, lowest cost
 
 🔹 Custom/Local - ✅ Configured
   • local-llama (llama3.2) - 128K context, local inference
@@ -76,7 +76,7 @@ The available models depend on your configuration:
 
 **API Keys Required:**
 - `GEMINI_API_KEY` - Enables Gemini Pro and Flash models
-- `OPENAI_API_KEY` - Enables OpenAI O3, O4-mini, and GPT models
+- `OPENAI_API_KEY` - Enables OpenAI GPT models
 - `OPENROUTER_API_KEY` - Enables access to multiple providers through OpenRouter
 - `CUSTOM_API_URL` - Enables local/custom models (Ollama, vLLM, etc.)
 

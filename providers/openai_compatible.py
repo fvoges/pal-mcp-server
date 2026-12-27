@@ -349,6 +349,8 @@ class OpenAICompatibleProvider(ModelProvider):
                             text = content_item["text"]
                             if len(text) > 100:
                                 content_item["text"] = text[:100] + "... [truncated]"
+                        elif isinstance(content_item, dict) and "image_url" in content_item:
+                            content_item["image_url"] = "[image omitted]"
 
         # Remove any API keys that might be in headers/auth
         sanitized.pop("api_key", None)
@@ -385,6 +387,17 @@ class OpenAICompatibleProvider(ModelProvider):
 
         return content
 
+    @staticmethod
+    def _to_responses_content(parts: list[dict]) -> list[dict]:
+        """Convert chat-completions content parts into their responses endpoint equivalents."""
+        converted = []
+        for part in parts:
+            if part["type"] == "image_url":
+                converted.append({"type": "input_image", "image_url": part["image_url"]["url"]})
+            else:
+                converted.append({"type": "input_text", "text": part["text"]})
+        return converted
+
     def _generate_with_responses_endpoint(
         self,
         model_name: str,
@@ -402,7 +415,9 @@ class OpenAICompatibleProvider(ModelProvider):
             role = message.get("role", "")
             content = message.get("content", "")
 
-            if role == "system":
+            if role == "user" and isinstance(content, list):
+                input_messages.append({"role": "user", "content": self._to_responses_content(content)})
+            elif role == "system":
                 # For o3-pro, system messages should be handled carefully to avoid policy violations
                 # Instead of prefixing with "System:", we'll include the system content naturally
                 input_messages.append({"role": "user", "content": [{"type": "input_text", "text": content}]})
@@ -432,9 +447,9 @@ class OpenAICompatibleProvider(ModelProvider):
         else:
             logging.debug(f"Omitting 'store' parameter for OpenRouter provider (model: {model_name})")
 
-        # Add max tokens if specified (using max_completion_tokens for responses endpoint)
+        # The responses endpoint names this max_output_tokens, unlike chat completions
         if max_output_tokens:
-            completion_params["max_completion_tokens"] = max_output_tokens
+            completion_params["max_output_tokens"] = max_output_tokens
 
         # For responses endpoint, we only add parameters that are explicitly supported
         # Remove unsupported chat completion parameters that may cause API errors
@@ -450,7 +465,7 @@ class OpenAICompatibleProvider(ModelProvider):
 
             sanitized_params = self._sanitize_for_logging(completion_params)
             logging.info(
-                f"o3-pro API request (sanitized): {json.dumps(sanitized_params, indent=2, ensure_ascii=False)}"
+                f"Responses API request (sanitized): {json.dumps(sanitized_params, indent=2, ensure_ascii=False)}"
             )
 
             response = self.client.responses.create(**completion_params)

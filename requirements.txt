@@ -1,6 +1,6 @@
 mcp>=1.0.0,<2.0.0  # v2 is a breaking rewrite (decorator API removed); see docs/mcp_v2_migration.md
-google-genai>=1.19.0
-openai>=1.55.2  # Minimum version for httpx 0.28.0 compatibility
+google-genai>=1.19.0,<4.0.0
+openai>=1.66.0,<4.0.0  # 1.66.0 introduced the Responses API
 pydantic>=2.0.0
 python-dotenv>=1.0.0
 importlib-resources>=5.0.0; python_version<"3.9"

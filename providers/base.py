@@ -72,6 +72,12 @@ class ModelProvider(ABC):
             self._raise_unsupported_model(model_name)
 
         self._ensure_model_allowed(capabilities, resolved_model_name, model_name)
+        if capabilities.retired_replacement:
+            logger.warning(
+                "Model '%s' has been retired by its vendor and may fail; use '%s' instead",
+                resolved_model_name,
+                capabilities.retired_replacement,
+            )
         return self._finalise_capabilities(capabilities, resolved_model_name, model_name)
 
     def get_all_model_capabilities(self) -> dict[str, ModelCapabilities]:
@@ -93,8 +99,8 @@ class ModelProvider(ABC):
             self._sorted_capabilities_cache = []
             return []
 
-        items = list(model_configs.items())
-        items.sort(key=lambda item: (-item[1].get_effective_capability_rank(), item[0]))
+        items = [item for item in model_configs.items() if not item[1].retired_replacement]
+        items.sort(key=lambda item: item[1].get_sort_key(item[0]))
         self._sorted_capabilities_cache = items
         return list(items)
 

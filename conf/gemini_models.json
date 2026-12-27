@@ -21,23 +21,91 @@
       "default_reasoning_effort": "Default reasoning effort level for models that support it (e.g., 'low', 'medium', 'high'). Omit if not applicable.",
       "description": "Human-readable description of the model",
       "intelligence_score": "1-20 human rating used as the primary signal for auto-mode model ordering",
-      "allow_code_generation": "Whether this model can generate and suggest fully working code - complete with functions, files, and detailed implementation instructions - for your AI tool to use right away. Only set this to 'true' for a model more capable than the AI model / CLI you're currently using."
+      "allow_code_generation": "Whether this model can generate and suggest fully working code - complete with functions, files, and detailed implementation instructions - for your AI tool to use right away. Only set this to 'true' for a model more capable than the AI model / CLI you're currently using.",
+      "retired_replacement": "Model ID to use instead once the vendor has shut this model down. Retired models keep their metadata but are never listed or auto-selected"
     }
   },
   "models": [
     {
-      "model_name": "gemini-3.1-pro-preview",
-      "friendly_name": "Gemini 3.1 Pro Preview",
+      "model_name": "gemini-4-carbon",
+      "friendly_name": "Gemini 4 Carbon",
       "aliases": [
         "pro",
         "gemini-pro",
+        "carbon",
+        "gemini-carbon",
+        "gemini-4",
+        "gemini4"
+      ],
+      "intelligence_score": 20,
+      "description": "Google's strongest reasoning model for complex software engineering, multimodal knowledge work, and science.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 32.0,
+      "max_thinking_tokens": 32768,
+      "allow_code_generation": true
+    },
+    {
+      "model_name": "gemini-4-neon",
+      "friendly_name": "Gemini 4 Neon",
+      "aliases": [
+        "neon",
+        "gemini-neon"
+      ],
+      "intelligence_score": 18,
+      "description": "Frontier-level intelligence with faster task completion than Carbon, for complex software engineering.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 32.0,
+      "max_thinking_tokens": 32768,
+      "allow_code_generation": true
+    },
+    {
+      "model_name": "gemini-helium",
+      "friendly_name": "Gemini Helium",
+      "aliases": [
+        "helium"
+      ],
+      "intelligence_score": 16,
+      "description": "Fast, efficient model for high-volume workloads and parallel subagents.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true,
+      "max_image_size_mb": 32.0,
+      "max_thinking_tokens": 32768,
+      "allow_code_generation": false
+    },
+    {
+      "model_name": "gemini-3.1-pro-preview",
+      "friendly_name": "Gemini 3.1 Pro Preview",
+      "aliases": [
         "gemini3.1",
         "gemini-3.1",
         "gemini31pro",
         "pro-3.1"
       ],
-      "intelligence_score": 20,
-      "description": "Current Gemini flagship preview for advanced reasoning, complex problem solving, agentic workflows, and coding.",
+      "intelligence_score": 17,
+      "description": "Prior-generation Gemini Pro preview for advanced reasoning and coding; superseded by gemini-4-carbon.",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "supports_extended_thinking": true,
@@ -61,7 +129,7 @@
         "flash3.8"
       ],
       "intelligence_score": 13,
-      "description": "Current Gemini Flash, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows.",
+      "description": "Low-cost Gemini Flash for software engineering, autonomous agents, and complex enterprise workflows.",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "supports_extended_thinking": true,
@@ -156,7 +224,8 @@
       "supports_images": true,
       "supports_temperature": true,
       "allow_code_generation": true,
-      "max_image_size_mb": 32.0
+      "max_image_size_mb": 32.0,
+      "retired_replacement": "gemini-3.8-flash"
     },
     {
       "model_name": "gemini-2.5-flash",
@@ -176,7 +245,8 @@
       "supports_json_mode": true,
       "supports_images": true,
       "supports_temperature": true,
-      "max_image_size_mb": 20.0
+      "max_image_size_mb": 20.0,
+      "retired_replacement": "gemini-3.5-flash-lite"
     },
     {
       "model_name": "gemini-2.0-flash",
@@ -197,7 +267,8 @@
       "supports_json_mode": true,
       "supports_images": true,
       "supports_temperature": true,
-      "max_image_size_mb": 20.0
+      "max_image_size_mb": 20.0,
+      "retired_replacement": "gemini-3.8-flash"
     },
     {
       "model_name": "gemini-2.0-flash-lite",
@@ -213,7 +284,8 @@
       "supports_function_calling": true,
       "supports_json_mode": true,
       "supports_images": false,
-      "supports_temperature": true
+      "supports_temperature": true,
+      "retired_replacement": "gemini-3.5-flash-lite"
     }
   ]
 }
